@@ -3,18 +3,17 @@ var alt = document.getElementById("alt");
 var blackout = document.getElementById("blackout");
 var blackoutSim = document.getElementById("blackout-sim");
 var blackoutNao = document.getElementById("blackout-nao");
+const radios = document.querySelectorAll('input[name="blackout"]');
 
-blackoutSim.addEventListener("change", () => {
-    if (blackoutSim.checked) {
-        blackout.classList.remove("oculto");
-    }
+function toggleBlackout() {
+    blackout.classList.toggle("oculto", !blackoutSim.checked);
+}
+
+radios.forEach(radio => {
+    radio.addEventListener('change', toggleBlackout);
 })
 
-blackoutNao.addEventListener("change", () => {
-    if (blackoutNao.checked) {
-        blackout.classList.add("oculto");
-    }
-})
+toggleBlackout();
 
 function confirmar() {
     if (alt.value === "" || larg.value === "") {
