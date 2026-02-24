@@ -1,31 +1,65 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles/style.css">
+    <meta name="description" content="Solicite seu orçamento online de cortinas e decoração com a Ingrid Decor.">
     <title>Ingrid Decor</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/script.js" defer></script>
 </head>
 <body>
-    
     <header>
         <img src="logo.png" alt="Logo da Ingrid Decor">
-        <nav>
-            <img src="imgs/icons/instagram-icon.png" alt="">
-            <a href="https://www.instagram.com/ingridecor/" target="_blank" rel="open the Instagram folder">instagram</a>
+        <nav aria-label="Redes sociais">
+            <a href="https://www.instagram.com/ingridecor/" target="_blank" rel="noopener noreferrer">
+                <img src="imgs/icons/instagram-icon.png" alt="Ícone do Instagram">
+                Instagram
+            </a>
         </nav>
     </header>
+
+     <section aria-labelledby="titulo-orcamento">
+            <h1 id="titulo-orcamento">Faça seu orçamento online!</h1>
+
     <main>
-        <aside>
-            <p>Faça Seu orçamento online!</p>
-        </aside>
-        <input type ="text" placeholder="Quantos metros de altura?">
-        <input type="text" placeholder="Quantos metros de largura?">
-        <input type="button" value="Calcular">
+            <form>
+                <div>
+                    <label for="tecido">Escolha o tecido</label>
+                    <select name="tecido" id="tecido" required>
+                        <option value="" selected disabled>Selecione uma opção</option>
+                    </select>
+                </div>
+
+                <fieldset>
+                    <legend>Deseja incluir blackout?</legend>
+                    <label for="blackout-sim">
+                        <input type="radio" name="blackout" id="blackout-sim" value="sim" required>
+                        Sim
+                    </label>
+                    <label for="blackout-nao">
+                        <input type="radio" name="blackout" id="blackout-nao" value="nao">
+                        Não
+                    </label>
+                </fieldset>
+                <div id="blackout">
+
+                </div>
+                <div>
+                    <label for="alt">Altura (m)</label>
+                    <input type="number" id="alt" name="altura" min="0" step="0.01" placeholder="Ex.: 2.50" required>
+                </div>
+
+                <div>
+                    <label for="larg">Largura (m)</label>
+                    <input type="number" id="larg" name="largura" min="0" step="0.01" placeholder="Ex.: 3.00" required>
+                </div>
+
+                <button type="button" onclick="confirmar()">Confirmar</button>
+            </form>
+        </section>
     </main>
-    <footer>
-        
-    </footer>
+
+    <footer></footer>
 </body>
-<script src="scripts/script.js"></script>
 </html>
