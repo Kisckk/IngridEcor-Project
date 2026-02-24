@@ -1,15 +1,20 @@
 var larg = document.getElementById("larg");
 var alt = document.getElementById("alt");
 var blackout = document.getElementById("blackout");
+var blackoutSim = document.getElementById("blackout-sim");
+var blackoutNao = document.getElementById("blackout-nao");
 
-alt.focus();
-
-document.getElementById("blackout-sim").addEventListener("change", () => {
-    if (document.getElementById("blackout-sim").checked) {
-        
+blackoutSim.addEventListener("change", () => {
+    if (blackoutSim.checked) {
+        blackout.classList.remove("oculto");
     }
 })
 
+blackoutNao.addEventListener("change", () => {
+    if (blackoutNao.checked) {
+        blackout.classList.add("oculto");
+    }
+})
 
 function confirmar() {
     if (alt.value === "" || larg.value === "") {
@@ -17,6 +22,7 @@ function confirmar() {
         return;
     }
     var area = larg.value * alt.value;
+    //teste
     alert("A área da parede é: " + area + " metros quadrados.");
 
     alt.value = "";
